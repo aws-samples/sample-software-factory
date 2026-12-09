@@ -1,0 +1,10 @@
+{
+  "name": "runner-microvm-spike",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-cloudformation": "3.1184.0",
+    "@aws-sdk/client-lambda-microvms": "3.1184.0",
+    "@aws-sdk/credential-providers": "3.1184.0"
+  }
+}

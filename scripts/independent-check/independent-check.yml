@@ -1,0 +1,67 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: MIT-0
+
+# The independent check the factory requires before it merges a PR in this repo (software-factory ADR-0019).
+#
+# Prepared for a Target repo and NOT applied. To apply it, a human copies this file to
+# `.github/workflows/independent-check.yml` on the Target repo's `main`, then follows the rollout steps in ADR-0019.
+#
+# It runs the repo's Check recipe (`.factory/check.sh`) on GitHub's runners, outside any factory Runner, so code that
+# takes over a Verify MicroVM can't forge this result. GitHub posts it as the check run `independent-check` from the
+# `github-actions` App, which is what the factory's registry entry names.
+#
+# - It checks out the exact PR head GitHub reports the check on, not the test merge GitHub makes for pull_request
+#   events, so it tests the commit the factory would fast-forward `main` to.
+# - The Check recipe comes from `main`, as Verify reads it (ADR-0003). A PR that changes `.factory/**` or this workflow
+#   needs a human merge anyway: both are Protected paths on a repo with required checks.
+# - The job's token can only read the repo. It can't post a check run itself, so the code under test can't forge
+#   another run of this check. There are no secrets.
+# - Before applying, pin both actions to full commit SHAs, and confirm that `.factory/check.sh` passes on
+#   ubuntu-latest: the factory's Runner image also has Docker and PostgreSQL 16, which the recipe may expect.
+name: Independent check
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # The check run's name. It must match `requiredChecks[].name` in the factory's registry.
+    name: independent-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Check out the Check recipe from main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: .factory-main
+          sparse-checkout: .factory
+          persist-credentials: false
+
+      - name: Use the Check recipe from main
+        run: |
+          rm -rf .factory
+          cp -R .factory-main/.factory .factory
+          rm -rf .factory-main
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: if [ -f package-lock.json ]; then npm ci; fi
+
+      - name: Run the Check recipe
+        run: bash .factory/check.sh

@@ -1,0 +1,75 @@
+repo	scenario	step	seconds	cpu_seconds	received_bytes	disk_kib	peak_rss_kib	note
+expressjs/express	today	ls-remote	0.6	0.0	0	80	9344	
+expressjs/express	today	full fetch	1.7	0.7	9967424	11216	20464	
+expressjs/express	info	43fca52d28a422c8be48fd489cbd4f2d6152bab6						default branch master, 32576 objects, since 1c6f1b0fe4000977b9a7b4f34097e4d527dd9824 (3 commits behind)
+expressjs/express	today	full bundle (snapshot build)	0.1	0.1	0	20948	30144	
+expressjs/express	today	full bundle size			9963185			
+expressjs/express	today	delta bundle (Run)	0.1	0.0	0	11224	7904	
+expressjs/express	today	delta bundle size			5290			
+expressjs/express	cache	warm fetch, since behind	0.6	0.1	5283	11228	9264	3 commits new
+expressjs/express	cache	delta bundle	0.1	0.0	0	11236	7600	
+expressjs/express	cache	delta bundle size			5290			today's is 5290
+expressjs/express	cache	warm fetch, nothing new	0.5	0.1	0	11228	9296	
+expressjs/express	blobless	fetch --filter=blob:none	1.2	0.3	3361432	4416	12656	
+expressjs/express	blobless	delta bundle, no lazy fetch	0.1	0.0	0	4416	19280	FAILED: fatal: could not fetch e29004c274f8900f837c9ff3e5c55edecafeb706 from promisor remote error: pack-objects died  
+expressjs/express	blobless	delta bundle, lazy fetch	0.5	0.1	7004	4444	9248	
+expressjs/express	blobless	delta bundle size			5279			today's is 5290
+expressjs/express	shallow	fetch --shallow-since	0.8	0.1	184388	296	9360	since 2026-10-23T21:21:07Z
+expressjs/express	shallow	delta bundle	0.1	0.0	0	304	6384	after 0 deepen rounds
+expressjs/express	shallow	delta bundle size			5290			today's is 5290
+django/django	today	ls-remote	0.8	0.1	0	80	12496	
+django/django	today	full fetch	21.2	13.4	237950105	259532	387584	
+django/django	info	f10b8bdb493e9dddea3cd3ac52ddf6a32cf35a1b						default branch main, 430343 objects, since aee0a97dfd60d0d241d028cfb89d00355d726d9d (6 commits behind)
+django/django	today	full bundle (snapshot build)	1.4	1.4	0	508240	483952	
+django/django	today	full bundle size			237928543			
+django/django	today	delta bundle (Run)	0.1	0.0	0	261628	19312	
+django/django	today	delta bundle size			24600			
+django/django	cache	warm fetch, since behind	1.9	0.1	167649	252020	26224	6 commits new
+django/django	cache	delta bundle	0.1	0.0	0	252048	16704	
+django/django	cache	delta bundle size			24600			today's is 24600
+django/django	cache	warm fetch, nothing new	0.5	0.1	0	252020	9200	
+django/django	blobless	fetch --filter=blob:none	5.9	2.6	41990222	50748	92784	
+django/django	blobless	delta bundle, no lazy fetch	0.7	0.6	0	52816	257616	FAILED: fatal: could not fetch 90eaf945dd344bf728f739258fde7da8a79e6364 from promisor remote error: pack-objects died  
+django/django	blobless	delta bundle, lazy fetch	0.8	0.1	464695	53316	19392	
+django/django	blobless	delta bundle size			24590			today's is 24600
+django/django	shallow	fetch --shallow-since	3.2	0.6	12296676	12416	14768	since 2026-12-08T10:42:08Z
+django/django	shallow	delta bundle	0.1	0.0	0	12440	12064	after 0 deepen rounds
+django/django	shallow	delta bundle size			24243			today's is 24600
+rust-lang/rust	today	ls-remote	1.1	0.2	0	80	31008	
+rust-lang/rust	today	full fetch	140.4	114.3	1079427661	1178116	1496928	
+rust-lang/rust	info	dc658f12508b07c607491bf9f8c9e63f441c6832						default branch main, 3611185 objects, since 09e67dfc19331dec967c6496fb1d0f1fee63d825 (196 commits behind)
+rust-lang/rust	today	full bundle (snapshot build)	20.5	20.3	0	2263680	2220832	
+rust-lang/rust	today	full bundle size			1079292757			
+rust-lang/rust	today	delta bundle (Run)	0.3	0.2	0	1199552	191168	
+rust-lang/rust	today	delta bundle size			853582			
+rust-lang/rust	cache	warm fetch, since behind	2.7	0.4	4812963	1195360	176112	196 commits new
+rust-lang/rust	cache	delta bundle	0.3	0.2	0	1196204	192544	
+rust-lang/rust	cache	delta bundle size			860472			today's is 853582
+rust-lang/rust	cache	warm fetch, nothing new	0.5	0.1	0	1195360	9184	
+rust-lang/rust	blobless	fetch --filter=blob:none	56.3	30.6	402587612	468228	710608	
+rust-lang/rust	blobless	delta bundle, no lazy fetch	11.1	10.9	0	488828	1302960	FAILED: fatal: could not fetch 2e9f9be9d017e8407f6f6cfcbcff31d4705ca653 from promisor remote error: pack-objects died  
+rust-lang/rust	blobless	delta bundle, lazy fetch	3.8	0.8	8040889	497732	140496	
+rust-lang/rust	blobless	delta bundle size			830598			today's is 853582
+rust-lang/rust	shallow	fetch --shallow-since	11.8	1.6	53124919	55032	48016	since 2026-12-08T11:42:49Z
+rust-lang/rust	shallow	deepen 50 (round 1)	1.4	0.0	0	55028	9408	FAILED: fatal: error in object: unshallow 03668eb02ce076ff0517066eb6b7f229521315bb  11 boundary commits in the delta
+rust-lang/rust	shallow	delta bundle	0.3	0.2	0	57036	78144	after 21 deepen rounds
+rust-lang/rust	shallow	delta bundle size			2054229			today's is 853582
+kubernetes/kubernetes	today	ls-remote	1.2	0.3	0	80	33760	
+kubernetes/kubernetes	today	full fetch	137.2	101.2	1301938728	1332080	1091296	
+kubernetes/kubernetes	info	471bc4539b3d7d4d3d2e550e5048706be691615a						default branch master, 1701606 objects, since 1713caffe1c7b5c1a8c96d96864bafd21663cb15 (23 commits behind)
+kubernetes/kubernetes	today	full bundle (snapshot build)	7.7	7.6	0	2618492	1871008	
+kubernetes/kubernetes	today	full bundle size			1301604574			
+kubernetes/kubernetes	today	delta bundle (Run)	0.1	0.1	0	1341176	57568	
+kubernetes/kubernetes	today	delta bundle size			654047			
+kubernetes/kubernetes	cache	warm fetch, since behind	1.1	0.1	1142947	1343044	79040	23 commits new
+kubernetes/kubernetes	cache	delta bundle	0.1	0.1	0	1343684	50752	
+kubernetes/kubernetes	cache	delta bundle size			654128			today's is 654047
+kubernetes/kubernetes	cache	warm fetch, nothing new	0.5	0.0	0	1343044	9216	
+kubernetes/kubernetes	blobless	fetch --filter=blob:none	20.4	11.5	205417768	249136	339584	
+kubernetes/kubernetes	blobless	delta bundle, no lazy fetch	3.8	3.7	0	257592	693568	FAILED: fatal: could not fetch d6201580edb4f400a17a293de6ee0b2d73fe570e from promisor remote error: pack-objects died  
+kubernetes/kubernetes	blobless	delta bundle, lazy fetch	1.8	0.2	1848369	259940	49408	
+kubernetes/kubernetes	blobless	delta bundle size			428910			today's is 654047
+kubernetes/kubernetes	shallow	fetch --shallow-since	17.3	1.9	49630500	50100	34544	since 2026-12-07T15:53:24Z
+kubernetes/kubernetes	shallow	deepen 50 (round 1)	86.2	27.3	304003153	389884	402752	2 boundary commits in the delta
+kubernetes/kubernetes	shallow	delta bundle	0.1	0.1	0	390524	23648	after 1 deepen rounds
+kubernetes/kubernetes	shallow	delta bundle size			654912			today's is 654047

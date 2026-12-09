@@ -1,0 +1,98 @@
+[
+  {
+    "title": "Add a clamp helper",
+    "body": "Add `app/lib/load/clamp.ts` exporting clamp(value, min, max) that limits a number to a range, with unit tests in `app/lib/load/clamp.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a chunk helper",
+    "body": "Add `app/lib/load/chunk.ts` exporting chunk(items, size) that splits an array into arrays of at most size items, with unit tests in `app/lib/load/chunk.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a uniq helper",
+    "body": "Add `app/lib/load/uniq.ts` exporting uniq(items) that drops repeated values, keeping first occurrences in order, with unit tests in `app/lib/load/uniq.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a slugify helper",
+    "body": "Add `app/lib/load/slugify.ts` exporting slugify(text) that lowercases text and joins words with dashes, with unit tests in `app/lib/load/slugify.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a capitalize helper",
+    "body": "Add `app/lib/load/capitalize.ts` exporting capitalize(word) that upper-cases the first letter, with unit tests in `app/lib/load/capitalize.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a range helper",
+    "body": "Add `app/lib/load/range.ts` exporting range(start, end) that returns the integers from start up to end, exclusive, with unit tests in `app/lib/load/range.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a sumBy helper",
+    "body": "Add `app/lib/load/sumBy.ts` exporting sumBy(items, key) that sums one numeric property across objects, with unit tests in `app/lib/load/sumBy.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a groupBy helper",
+    "body": "Add `app/lib/load/groupBy.ts` exporting groupBy(items, key) that groups objects by a property into a Record, with unit tests in `app/lib/load/groupBy.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a pick helper",
+    "body": "Add `app/lib/load/pick.ts` exporting pick(object, keys) that copies only the named properties, with unit tests in `app/lib/load/pick.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a omit helper",
+    "body": "Add `app/lib/load/omit.ts` exporting omit(object, keys) that copies all but the named properties, with unit tests in `app/lib/load/omit.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a isEmail helper",
+    "body": "Add `app/lib/load/isEmail.ts` exporting isEmail(text) that checks for a plausible email address, with unit tests in `app/lib/load/isEmail.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a truncate helper",
+    "body": "Add `app/lib/load/truncate.ts` exporting truncate(text, length) that shortens text and appends an ellipsis, with unit tests in `app/lib/load/truncate.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a average helper",
+    "body": "Add `app/lib/load/average.ts` exporting average(numbers) that returns the mean, or 0 for an empty array, with unit tests in `app/lib/load/average.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a median helper",
+    "body": "Add `app/lib/load/median.ts` exporting median(numbers) that returns the median, or undefined for an empty array, with unit tests in `app/lib/load/median.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a zip helper",
+    "body": "Add `app/lib/load/zip.ts` exporting zip(a, b) that pairs up two arrays to the shorter length, with unit tests in `app/lib/load/zip.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a flatten helper",
+    "body": "Add `app/lib/load/flatten.ts` exporting flatten(nested) that flattens one level of nested arrays, with unit tests in `app/lib/load/flatten.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a debounce helper",
+    "body": "Add `app/lib/load/debounce.ts` exporting debounce(fn, ms) that delays calls until ms have passed without another call, with unit tests in `app/lib/load/debounce.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a formatBytes helper",
+    "body": "Add `app/lib/load/formatBytes.ts` exporting formatBytes(n) that formats a byte count as B, KB, MB or GB, with unit tests in `app/lib/load/formatBytes.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a parseQuery helper",
+    "body": "Add `app/lib/load/parseQuery.ts` exporting parseQuery(search) that parses a URL query string into a Record, with unit tests in `app/lib/load/parseQuery.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add a isPalindrome helper",
+    "body": "Add `app/lib/load/isPalindrome.ts` exporting isPalindrome(text) that ignores case and non-letters, with unit tests in `app/lib/load/isPalindrome.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add max to the utils",
+    "body": "Add a `max(a, b)` helper to `app/lib/utils.ts`, with a test in `app/lib/utils.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add min to the utils",
+    "body": "Add a `min(a, b)` helper to `app/lib/utils.ts`, with a test in `app/lib/utils.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add abs to the utils",
+    "body": "Add a `abs(n)` helper to `app/lib/utils.ts`, with a test in `app/lib/utils.test.ts`. Change no other files."
+  },
+  {
+    "title": "Add sign to the utils",
+    "body": "Add a `sign(n), returning -1, 0 or 1` helper to `app/lib/utils.ts`, with a test in `app/lib/utils.test.ts`. Change no other files."
+  }
+]
