@@ -4,6 +4,16 @@ A sample AI coding software factory on AWS. It polls GitHub for Tickets, runs co
 
 See `docs/design/` for the design with diagrams, and `AGENTS.md`, `GLOSSARY.md` and `docs/adr/`. `docs/research/` holds the load tests and other experiments behind the design.
 
+## Findings
+
+[`docs/research/findings.md`](docs/research/findings.md) answers, per factory component, what breaks at scale and which AWS services help, from live load tests (up to 300 Tickets) and simulation. In short:
+
+- **Merging breaks first.** With fast-forward-only merges, 3 of 24 real-agent Tickets merged in a burst. A per-repo merge lane raised that to 24 of 24, including four Tickets that edit the same file.
+- **The merge lane is also the biggest cost lever.** A merged Ticket cost $2.73 before it and about $0.19 after ([`cost-per-change.md`](docs/research/cost-per-change.md)). An idle deployment costs about $645 a month, most of it the Network Firewall endpoints.
+- **Polling with a fixed lookback silently lost Tickets.** A poll cursor and a stalled-intake alarm fixed it.
+- **What stranded Tickets was transient faults between steps, not capacity.** Making every step safe to repeat brought a 100-Ticket run to 0 failures.
+- **Lambda MicroVMs and Bedrock were never the constraint:** about 3-second starts, and no throttling.
+
 ```bash
 npm install
 npm run ci          # typecheck, core import boundary, tests, cdk synth
