@@ -17,8 +17,8 @@ How to read a row:
 | AIF-003 | Approve the budget (about $645/month idle + usage). Create AWS Budgets alerts before the first deploy | human | todo | AIF-001 | |
 | AIF-004 | Pick the pilot repo: low-sensitivity, with a real backlog and a deterministic check (lint + typecheck + tests) | human | todo | — | |
 | AIF-005 | Create the load-test repo: a fork of `ai-hero-dev/cohort-005-project` with a passing `.factory/check.sh` on `main` | term_5f466fc8 | done | — | 2026-12-19: fork https://github.com/devops-king-max/sf-load-test, `main` at `e7193ed` holds `.factory/check.sh` (typecheck + tests). Clean clone of GitHub: `bash .factory/check.sh` exit 0, 378 tests passed |
-| AIF-006 | Create the factory's GitHub App and install it on the load-test repo. Store the PEM in Secrets Manager as `software-factory/github-app-private-key` | human | todo | AIF-001, AIF-005 | |
-| AIF-007 | Create the admin IAM role that `AdminRoleArn` points to | human | todo | AIF-001 | |
+| AIF-006 | Create the factory's GitHub App and install it on the load-test repo. Store the PEM in Secrets Manager as `software-factory/github-app-private-key` | human | done | AIF-001, AIF-005 | 2026-12-19: App `sf-factory-devops-king-max` (ID 6296381) created via manifest flow, installed on sf-load-test; key in Secrets Manager `software-factory/github-app-private-key` (us-west-2). Proven by the core Lambda polling sf-load-test successfully |
+| AIF-007 | Create the admin IAM role that `AdminRoleArn` points to | human | done | AIF-001 | 2026-12-19: role `software-factory-admin` (assumable by the aws-study admin user) |
 | AIF-008 | Choose where alarms go (email or chat) and name the on-call owner | human | todo | — | |
 
 
@@ -48,14 +48,14 @@ Owner decisions D1–D10 found in `DESIGN-NOTES.md` section 10 (AIF-106):
 | AIF-104 | Runner image contract suite in Docker | agent | blocked | AIF-101 | 2026-12-19: 10/11 passed. The Docker-in-Docker check (#15) fails under Rosetta on arm64 ("rosetta error: failed to open elf"). Re-run on an x86_64 Linux host, or accept the coverage from AIF-204 |
 | AIF-105 | Fork rules in `AGENTS.md`, and this roadmap | agent | done | — | PR #1, merge `b57b910` |
 | AIF-106 | Read `docs/design/01..07` and all ADRs. Note each place where our pilot differs | agent | done | — | PR #4 (`1b0b1ad`): `docs/ai-factory/DESIGN-NOTES.md`; owner decisions D1–D10 in its section 10 |
-| AIF-107 | Register the load-test repo (Autonomous) and the pilot repo (not Autonomous) in `src/config/target-repos.ts` | agent | todo | AIF-004, AIF-005 | |
+| AIF-107 | Register the load-test repo (Autonomous) and the pilot repo (not Autonomous) in `src/config/target-repos.ts` | agent | done | AIF-004, AIF-005 | PR #6 (`2bcb4d1`): sf-load-test registered Autonomous. Pilot repo entry still open (AIF-402) |
 | AIF-108 | Add GitHub Actions CI on the fork: `npm ci && npm run ci` on every PR, and make it required on `main` | agent | done | — | PR #2 (`e13a619`): `.github/workflows/ci.yml`, run 50461943810 green. Making the check required on `main` (branch protection) is still open and the owner's |
 
 ## Phase 2: Infrastructure with the stub agent
 
 | ID | Task | Owner | Status | Depends on | Evidence |
 |---|---|---|---|---|---|
-| AIF-201 | First deploy with `-c agent=load-stub` (humans deploy) | human | todo | Phase 0, AIF-107 | |
+| AIF-201 | First deploy with `-c agent=load-stub` (humans deploy) | human | done | Phase 0, AIF-107 | 2026-12-19: `cdk deploy SoftwareFactory -c agent=load-stub` from PR #6 branch, CREATE_COMPLETE in 425 s; core Lambda polls every minute (poll-finished, write budget 450). Fixed cost about $19/day from now |
 | AIF-202 | Wait for the Runner snapshot build to finish, and record how long it took | agent | todo | AIF-201 | |
 | AIF-203 | GitHub contract suite against the load-test repo, run once | agent | todo | AIF-201 | |
 | AIF-204 | Runner contract suite on real MicroVMs: firewall egress checks and per-Task model roles | agent | todo | AIF-202 | |
