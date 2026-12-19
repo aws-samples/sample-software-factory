@@ -16,7 +16,7 @@ How to read a row:
 | AIF-002 | Request Bedrock model access and check the TPM quotas for the models in `src/config/target-repos.ts` | human | todo | AIF-001 | |
 | AIF-003 | Approve the budget (about $645/month idle + usage). Create AWS Budgets alerts before the first deploy | human | todo | AIF-001 | |
 | AIF-004 | Pick the pilot repo: low-sensitivity, with a real backlog and a deterministic check (lint + typecheck + tests) | human | todo | — | |
-| AIF-005 | Create the load-test repo: a fork of `ai-hero-dev/cohort-005-project` with a passing `.factory/check.sh` on `main` | agent | todo | — | |
+| AIF-005 | Create the load-test repo: a fork of `ai-hero-dev/cohort-005-project` with a passing `.factory/check.sh` on `main` | term_5f466fc8 | wip | — | |
 | AIF-006 | Create the factory's GitHub App and install it on the load-test repo. Store the PEM in Secrets Manager as `software-factory/github-app-private-key` | human | todo | AIF-001, AIF-005 | |
 | AIF-007 | Create the admin IAM role that `AdminRoleArn` points to | human | todo | AIF-001 | |
 | AIF-008 | Choose where alarms go (email or chat) and name the on-call owner | human | todo | — | |
