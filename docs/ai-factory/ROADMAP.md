@@ -56,10 +56,10 @@ Owner decisions D1–D10 found in `DESIGN-NOTES.md` section 10 (AIF-106):
 | ID | Task | Owner | Status | Depends on | Evidence |
 |---|---|---|---|---|---|
 | AIF-201 | First deploy with `-c agent=load-stub` (humans deploy) | human | done | Phase 0, AIF-107 | 2026-12-19: `cdk deploy SoftwareFactory -c agent=load-stub` from PR #6 branch, CREATE_COMPLETE in 425 s; core Lambda polls every minute (poll-finished, write budget 450). Fixed cost about $19/day from now |
-| AIF-202 | Wait for the Runner snapshot build to finish, and record how long it took | task_2050b6330e40 | wip | AIF-201 | |
+| AIF-202 | Wait for the Runner snapshot build to finish, and record how long it took | agent | done | AIF-201 | 2026-12-19: image `sf-runner-devops-king-max-sf-load-test-ae4c7e21` v1.0 SUCCESSFUL/ACTIVE; build 08:10:55Z to 08:15:37Z, about 4 min 42 s. The build record is in S3 (`latest.json`), not the ledger. See `docs/research/phase2-checks-2026-12-19.md` |
 | AIF-203 | GitHub contract suite against the load-test repo, run once | agent | todo | AIF-201 | |
-| AIF-204 | Runner contract suite on real MicroVMs: firewall egress checks and per-Task model roles | task_2050b6330e40 | wip | AIF-202 | |
-| AIF-205 | Load test with stub agents: 20 tickets, then 100. Then report and teardown | task_2050b6330e40 | wip | AIF-204 | |
+| AIF-204 | Runner contract suite on real MicroVMs: firewall egress checks and per-Task model roles | agent | blocked | AIF-202 | stack destroyed by owner 2026-12-19. Partial: 12 passed, 2 skipped, 0 failed against v1.0 (egress and firewall alert-log checks passed). The 2 model-role checks did not run, cause of the skip not established. See `docs/research/phase2-checks-2026-12-19.md` |
+| AIF-205 | Load test with stub agents: 20 tickets, then 100. Then report and teardown | agent | blocked | AIF-204 | stack destroyed by owner 2026-12-19. Not run: no Tickets were filed |
 | AIF-206 | Fire a test alarm and confirm that the SNS message is delivered | agent | todo | AIF-201, AIF-008 | |
 | AIF-207 | Redeploy without `-c agent` | human | todo | AIF-205 | |
 
