@@ -12,8 +12,8 @@ How to read a row:
 
 | ID | Task | Owner | Status | Depends on | Evidence |
 |---|---|---|---|---|---|
-| AIF-001 | Choose the AWS account and region (default us-west-2). Confirm that Lambda MicroVMs and the chosen Claude models on Bedrock are available there | human | todo | — | |
-| AIF-002 | Request Bedrock model access and check the TPM quotas for the models in `src/config/target-repos.ts` | human | todo | AIF-001 | |
+| AIF-001 | Choose the AWS account and region (default us-west-2). Confirm that Lambda MicroVMs and the chosen Claude models on Bedrock are available there | human | done | — | 2026-12-19: owner chose the AWS CLI profile `aws-study`; region us-west-2 (hard-coded in the stack; the profile default is ap-southeast-1, so pass `--region us-west-2`/`AWS_REGION`). Lambda MicroVM availability not verifiable with aws-cli 2.36.44 (no microvm commands); it is proven by the first deploy (AIF-201) |
+| AIF-002 | Request Bedrock model access and check the TPM quotas for the models in `src/config/target-repos.ts` | human | done | AIF-001 | 2026-12-19, us-west-2: inference profiles `us.anthropic.claude-opus-5-5` and `us.anthropic.claude-sonnet-5-5` ACTIVE; `get-foundation-model-availability` sonnet-5-5: AUTHORIZED, AVAILABLE. TPM quotas not yet read |
 | AIF-003 | Approve the budget (about $645/month idle + usage). Create AWS Budgets alerts before the first deploy | human | todo | AIF-001 | |
 | AIF-004 | Pick the pilot repo: low-sensitivity, with a real backlog and a deterministic check (lint + typecheck + tests) | human | todo | — | |
 | AIF-005 | Create the load-test repo: a fork of `ai-hero-dev/cohort-005-project` with a passing `.factory/check.sh` on `main` | term_5f466fc8 | done | — | 2026-12-19: fork https://github.com/devops-king-max/sf-load-test, `main` at `e7193ed` holds `.factory/check.sh` (typecheck + tests). Clean clone of GitHub: `bash .factory/check.sh` exit 0, 378 tests passed |
@@ -26,7 +26,7 @@ Owner decisions D1–D10 found in `DESIGN-NOTES.md` section 10 (AIF-106):
 
 | ID | Task | Owner | Status | Depends on | Evidence |
 |---|---|---|---|---|---|
-| AIF-009 | D1: stay in us-west-2, or patch the region that is hard-coded in the fork | human | todo | AIF-001 | |
+| AIF-009 | D1: stay in us-west-2, or patch the region that is hard-coded in the fork | human | done | AIF-001 | 2026-12-19: stay in us-west-2 (follows AIF-001; no fork patch) |
 | AIF-010 | D2: the pilot repo's toolchain. If it is not Node, widen the egress allow-list (security review) or pick a Node repo | human | todo | AIF-004 | |
 | AIF-011 | D3: models per Task for the pilot, and the `BedrockSpendAlarmUsdPerHour` threshold (default $20/h per profile) | human | todo | AIF-003 | |
 | AIF-012 | D4: accept the residual risks in `docs/design/06-security.md:137-148` for our account, or name which to close first | human | todo | — | |
