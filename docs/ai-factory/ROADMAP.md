@@ -30,7 +30,7 @@ How to read a row:
 | AIF-103 | Ledger contract suite on DynamoDB Local | agent | done | AIF-101 | 2026-12-19: 78/78 passed |
 | AIF-104 | Runner image contract suite in Docker | agent | blocked | AIF-101 | 2026-12-19: 10/11 passed. The Docker-in-Docker check (#15) fails under Rosetta on arm64 ("rosetta error: failed to open elf"). Re-run on an x86_64 Linux host, or accept the coverage from AIF-204 |
 | AIF-105 | Fork rules in `AGENTS.md`, and this roadmap | agent | done | — | PR #1, merge `b57b910` |
-| AIF-106 | Read `docs/design/01..07` and all ADRs. Note each place where our pilot differs | agent | todo | — | |
+| AIF-106 | Read `docs/design/01..07` and all ADRs. Note each place where our pilot differs | task_a632b277fd7c | wip | — | |
 | AIF-107 | Register the load-test repo (Autonomous) and the pilot repo (not Autonomous) in `src/config/target-repos.ts` | agent | todo | AIF-004, AIF-005 | |
 | AIF-108 | Add GitHub Actions CI on the fork: `npm ci && npm run ci` on every PR, and make it required on `main` | agent | wip | — | wip: task_0517db90107b |
 
