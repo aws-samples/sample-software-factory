@@ -21,6 +21,23 @@ How to read a row:
 | AIF-007 | Create the admin IAM role that `AdminRoleArn` points to | human | todo | AIF-001 | |
 | AIF-008 | Choose where alarms go (email or chat) and name the on-call owner | human | todo | — | |
 
+
+Owner decisions D1–D10 found in `DESIGN-NOTES.md` section 10 (AIF-106):
+
+| ID | Task | Owner | Status | Depends on | Evidence |
+|---|---|---|---|---|---|
+| AIF-009 | D1: stay in us-west-2, or patch the region that is hard-coded in the fork | human | todo | AIF-001 | |
+| AIF-010 | D2: the pilot repo's toolchain. If it is not Node, widen the egress allow-list (security review) or pick a Node repo | human | todo | AIF-004 | |
+| AIF-011 | D3: models per Task for the pilot, and the `BedrockSpendAlarmUsdPerHour` threshold (default $20/h per profile) | human | todo | AIF-003 | |
+| AIF-012 | D4: accept the residual risks in `docs/design/06-security.md:137-148` for our account, or name which to close first | human | todo | — | |
+| AIF-013 | D5: keep the GitHub write budget at 450/h, and set the rule for raising it in load tests | human | todo | — | |
+| AIF-014 | D6: who has write access on the pilot repo. Those people can start Runs (the prompt-injection boundary) | human | todo | AIF-004 | |
+| AIF-015 | D7: where the pilot repo lives and on which GitHub plan. Branch protection on a private repo needs an org or a paid plan | human | todo | AIF-004 | |
+| AIF-016 | D8: one stack for the load-test and pilot repos, or a separate stack or App for the pilot | human | todo | — | |
+| AIF-017 | D9: data handling. Repo contents stay in S3 30 days, logs 1 month, core Lambda `/tmp` | human | todo | AIF-004 | |
+| AIF-018 | D10: destroy the stack between phases, or keep it up and pay the idle cost | human | todo | AIF-003 | |
+| AIF-019 | Branch protection on the fork's `main`: require the `ci` check (the command is in PR #2) | human | todo | — | |
+
 ## Phase 1: Baseline adopted locally
 
 | ID | Task | Owner | Status | Depends on | Evidence |
