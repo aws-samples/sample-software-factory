@@ -21,4 +21,7 @@ import { defineTargetRepos } from "../core/target-repos.js";
 export const TARGET_REPOS = defineTargetRepos([
   // No repo is Autonomous until you add it here, for example:
   //   { repo: "your-org/your-repo", autonomous: true },
+  // AIF-107: the load-test repo (a fork of the reference repo). Autonomous so load tests reach the merge;
+  // never put real code here. The pilot repo gets its own entry, not Autonomous (AIF-402).
+  { repo: "devops-king-max/sf-load-test", autonomous: true },
 ]);
