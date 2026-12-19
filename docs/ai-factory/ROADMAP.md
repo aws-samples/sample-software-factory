@@ -32,7 +32,7 @@ How to read a row:
 | AIF-105 | Fork rules in `AGENTS.md`, and this roadmap | agent | done | — | PR #1, merge `b57b910` |
 | AIF-106 | Read `docs/design/01..07` and all ADRs. Note each place where our pilot differs | agent | todo | — | |
 | AIF-107 | Register the load-test repo (Autonomous) and the pilot repo (not Autonomous) in `src/config/target-repos.ts` | agent | todo | AIF-004, AIF-005 | |
-| AIF-108 | Add GitHub Actions CI on the fork: `npm ci && npm run ci` on every PR, and make it required on `main` | agent | todo | — | |
+| AIF-108 | Add GitHub Actions CI on the fork: `npm ci && npm run ci` on every PR, and make it required on `main` | agent | wip | — | wip: task_0517db90107b |
 
 ## Phase 2: Infrastructure with the stub agent
 
