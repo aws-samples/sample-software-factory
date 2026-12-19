@@ -59,7 +59,7 @@ How to read a row:
 |---|---|---|---|---|---|
 | AIF-401 | Prepare the pilot repo: `.factory/check.sh`, `CLAUDE.md`/`AGENTS.md` on `main`, triage labels, branch protection | agent | todo | AIF-004 | |
 | AIF-402 | Add the pilot repo to `TargetRepo`, not Autonomous, and deploy | human | todo | AIF-302, AIF-401 | |
-| AIF-403 | Runbook: escalations, replaying stalled intake, spend alarms, and how to stop the factory | agent | todo | — | |
+| AIF-403 | Runbook: escalations, replaying stalled intake, spend alarms, and how to stop the factory | term_0f909f9e | wip | — | |
 | AIF-404 | Weekly metrics report: time to an accepted PR, reviewer minutes, acceptance and escalation rates, defects, and fully loaded cost | agent | todo | AIF-402 | |
 | AIF-405 | Go/no-go for autonomous merge | human | todo | AIF-404 | |
 
